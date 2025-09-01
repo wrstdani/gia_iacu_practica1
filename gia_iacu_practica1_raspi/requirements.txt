@@ -1,0 +1,5 @@
+paho-mqtt
+Flask
+Flask-SocketIO
+pymysql
+python-dotenv

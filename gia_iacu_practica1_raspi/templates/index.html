@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>ELM-OS dashboard.</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <h1>Bienvenido a ELM-OS :)</h1>
+        <h2>Estado actual de la luz de emergencia: <span id="light_status"></span>.</h2>
+        <h2>Ultimo encendido de la luz: <span id="last_outage"></span>.</h2>
+        <h2>Duracion del ultimo encendido: <span id="outage_duration"></span> min.</h2>
+        <h2>Temperatura actual de la bateria: <span id="temp"></span> ºC.</h2>
+        <h2>Estado de la bateria: <span id="above_threshold"></span>.</h2>
+
+        <script src="//cdnjs.cloudflare.com/ajax/libs/socket.io/4.5.4/socket.io.min.js"></script>
+        <script>
+            var socket = io();
+            socket.on("light_status", function(data) {
+                document.getElementById("light_status").textContent = data.light_status;
+            });
+
+            socket.on("outage_moment", function(data) {
+                document.getElementById("last_outage").textContent = data.last_outage;
+            });
+
+            socket.on("outage_duration", function(data) {
+                document.getElementById("outage_duration").textContent = data.outage_duration;
+            });
+
+            socket.on("new_temp", function(data) {
+                document.getElementById("temp").textContent = data.temp;
+                if (data.above_threshold) {
+                    document.getElementById("above_threshold").textContent = "OVERHEATING";
+                }
+                else {
+                    document.getElementById("above_threshold").textContent = "NORMAL";
+                }
+            });
+        </script>
+    </body>
+</html>
