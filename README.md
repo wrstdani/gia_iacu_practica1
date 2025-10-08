@@ -1,5 +1,5 @@
 # Práctica 1 - Inteligencia Ambiental y Computación Ubicua
-> Este repositorio contiene el código fuente que se ejecuta en los dos dispositivos principales del sistema (Raspberry Pi y ESP32) así como varios PDFs relativos a la práctica 1 de la asignatura Inteligencia Ambiental y Computación Ubicua.
+> Este repositorio contiene el código fuente que se ejecuta en los dos dispositivos principales del sistema (Raspberry Pi y ESP32) así como varios PDFs relativos a la práctica 1 de la asignatura Inteligencia Ambiental y Computación Ubicua (curso 2024-2025).
 
 Estructura del proyecto
 ---
